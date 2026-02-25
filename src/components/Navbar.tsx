@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -8,7 +9,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2 group">
+          <Link to="/" className="flex items-center gap-2 group">
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
@@ -20,30 +21,31 @@ const Navbar = () => {
             <span className="font-cinzel text-xl md:text-2xl font-bold tracking-widest shimmer-text animate-shimmer">
               Pranshika
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            <a
-              href="/"
+            <Link
+              to="/"
               className="font-cinzel text-sm tracking-wider text-gold transition-colors duration-200"
             >
               Home
-            </a>
-
-            <a
-              href="/services"
+            </Link>
+            <Link
+              to="/services"
               className="font-cinzel text-sm tracking-wider text-gold-light hover:text-gold transition-colors duration-200"
             >
               Services
-            </a>
+            </Link>
           </nav>
 
           {/* Desktop Button */}
           <div className="hidden md:block">
-            <button className="font-cinzel text-sm text-black tracking-wider px-5 py-2.5 rounded-sm border border-gold bg-gold text-navy font-semibold hover:shadow-gold transition-all duration-300">
-              Book Consultation
-            </button>
+            <a href="tel:+919506525505">
+              <button className="font-cinzel text-sm text-black tracking-wider px-5 py-2.5 rounded-sm border border-gold bg-gold text-navy font-semibold hover:shadow-gold transition-all duration-300">
+                Book Consultation
+              </button>
+            </a>
           </div>
 
           {/* Mobile Toggle */}
@@ -67,22 +69,20 @@ const Navbar = () => {
         {/* Mobile Menu */}
         {open && (
           <div className="md:hidden py-4 space-y-4 border-t border-gold/20">
-            <a href="/" className="block text-gold font-cinzel text-sm">
+            <Link to="/" className="block text-gold font-cinzel text-sm">
               Home
-            </a>
-            <a
-              href="/services"
+            </Link>
+            <Link
+              to="/services"
               className="block text-gold-light font-cinzel text-sm"
             >
               Services
-            </a>
-            <button className="w-full mt-3 font-cinzel text-sm px-5 py-2 rounded-sm border border-gold bg-gold text-navy font-semibold">
-              <a
-                href="tel:+919506525505"
-              >
+            </Link>
+            <a href="tel:+919506525505" className="block w-full">
+              <button className="w-full mt-3 font-cinzel text-sm px-5 py-2 rounded-sm border border-gold bg-gold text-navy font-semibold">
                 Book Consultation
-              </a>
-            </button>
+              </button>
+            </a>
           </div>
         )}
       </div>
